@@ -1,0 +1,2 @@
+# Begrenzter Agent Loop (.NET 8)
+`dotnet run` im Projektordner. Erwartet: Completed. Der Fake benötigt keinen Modellserver. Setze das Schrittlimit auf 1 für BudgetExceeded oder ändere die Fake-Aktion auf delete für Denied. Das Beispiel demonstriert eine Allowlist und eine minimale Abschlussprüfung, keine vollständige Sandbox. Ein echter Modellclient benötigt zusätzlich Netzwerk-Timeouts, Tokenbudgets, Schema-Validierung und persistente Traces. Nicht kompiliert in dieser Ausgabe.

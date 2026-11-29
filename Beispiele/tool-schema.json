@@ -1,0 +1,1 @@
+{"name":"get_status","description":"Liest den Status einer Aufgabe","parameters":{"type":"object","properties":{"taskId":{"type":"string","pattern":"^T-[0-9]{3}$"}},"required":["taskId"],"additionalProperties":false}}

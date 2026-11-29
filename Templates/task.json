@@ -1,0 +1,1 @@
+{"id":"T-001","goal":"Parser validiert Eingaben","status":"Pending","dependsOn":[],"acceptanceCriteria":["Ungültige Eingabe wird abgewiesen"],"maxSteps":8,"requiresApproval":true}

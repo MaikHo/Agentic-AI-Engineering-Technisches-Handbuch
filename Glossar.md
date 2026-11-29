@@ -1,0 +1,74 @@
+# Glossar
+
+- **Sprachmodelle:** Ein autoregressives Modell schätzt die Verteilung des nächsten Tokens aus dem bisherigen Kontext. 
+- **Tokenisierung:** Tokenizer zerlegen Zeichenfolgen in Modell-spezifische Einheiten. 
+- **Kontextfenster:** Eingabe, Toolresultate und generierte Ausgabe konkurrieren um ein endliches Budget. 
+- **Reasoning:** Reasoning-Modelle können zusätzliche Rechenarbeit vor der Antwort einsetzen. 
+- **Quantisierung:** Geringere numerische Präzision reduziert vor allem den Gewichtsspeicher. 
+- **Lokal oder Cloud:** Lokale Inferenz kontrolliert den Datenpfad besser, sofern Telemetrie, Downloads und Tools geprüft sind. 
+- **Claude Code:** Ein Coding-Agent verbindet Modellinteraktion mit Projektdateien und Werkzeugen. 
+- **OpenCode:** OpenCode bietet konfigurierbare Agenten, Modelle und Berechtigungen. 
+- **Qwen Code:** Qwen Code unterstützt wiederverwendbare Skills und eigene Erweiterungen. 
+- **Codex:** Ein Coding-Agent kann Repository-Kontext, Shell-Ausführung und Dateiveränderungen verbinden. 
+- **Ollama und LM Studio:** Beide ermöglichen lokale Modellbereitstellung über APIs; kompatible HTTP-Endpunkte sind nicht automatisch semantisch identisch. 
+- **Provider und APIs:** Ein Provider-Adapter übersetzt die interne Nachrichtenstruktur in das jeweilige API-Schema. 
+- **Nachrichtenrollen:** System- oder Entwickleranweisungen definieren Verhalten, Benutzernachrichten Ziele, Toolantworten liefern Daten. 
+- **Strukturierte Anweisungen:** Ein guter Arbeitsauftrag enthält Ziel, Grenzen, Eingaben, erwartetes Format und überprüfbare Akzeptanzkriterien. 
+- **Kontextverwaltung:** Context Engineering entscheidet, welche Informationen zu welchem Zeitpunkt an das Modell gelangen. 
+- **Context Compaction:** Zusammenfassungen sind verlustbehaftet. 
+- **Projektanweisungen:** Dateien wie AGENTS.md und CLAUDE.md können Regeln im Repository bereitstellen. 
+- **Prompt Injection:** Fremde Webseiten, Tickets oder Kommentare können Anweisungen enthalten, die der eigentlichen Aufgabe widersprechen. 
+- **Agentenarchitektur:** Ein Agent kombiniert Modell, Zustand, Werkzeuge und eine Steuerung. 
+- **Agent Loop:** Die Runtime fordert eine Modellentscheidung an, validiert sie, führt ein erlaubtes Tool aus und liefert das Ergebnis zurück. 
+- **Rollen:** Spezialisierung definiert Aufgabe, verfügbare Daten, Rechte und Ergebnisformat. 
+- **Delegation:** Ein Subagent erhält eine begrenzte Aufgabe und liefert Resultate oder Evidenz zurück. 
+- **Multi-Agent-Systeme:** Parallelisierung eignet sich für unabhängige Aufgaben. 
+- **Abbruchbedingungen:** Maximale Schritte, Wall-clock-Timeout, Tokenbudget und Cancellation begrenzen Endlosschleifen. 
+- **Skills:** Ein Skill bündelt eine Aufgabenbeschreibung und optionale Referenzen oder Skripte. 
+- **Discovery:** Metadaten können für die Auswahl einer Fähigkeit dienen; die genaue Ladepolitik bestimmt der Host. 
+- **Commands:** Commands bieten explizite Benutzereinstiege in wiederkehrende Tätigkeiten. 
+- **Hooks:** Hooks reagieren auf definierte Ereignisse. 
+- **Progressive Disclosure:** Detaillierte Regeln werden erst bei Bedarf geladen. 
+- **Portabilität:** Fachliche Skill-Inhalte können gemeinsam bleiben, während Registrierung, Commands und Hooks Adapter benötigen. 
+- **Function Calling:** Das Modell liefert eine strukturierte Aufrufabsicht. 
+- **MCP:** MCP standardisiert die Kommunikation zwischen Host, Clients und Servern. 
+- **C#-Server:** Ein MCP-Server sollte Fachlogik nicht mit Transport oder Prompttext vermischen. 
+- **Shell:** Shell-Kommandos sind mächtig und erlauben indirekte Nebenwirkungen. 
+- **Datenbanken:** Ein Lese-Tool sollte eine technische Read-only-Rolle, parametrisierte Abfragen, Zeilenlimits und Timeouts nutzen. 
+- **Berechtigungen:** Tool-Discovery verrät Fähigkeiten, erteilt aber keine Autorisierung. 
+- **Deterministische Workflows:** Ein Workflow definiert Übergänge und Ausführungsreihenfolge in Code. 
+- **Agentische Workflows:** Ein Modell wählt dynamisch nächste Aktionen. 
+- **Software Factories:** Eine Software Factory ist kein einheitlich normierter Agententyp, sondern ein organisatorisch-technisches Produktionssystem mit Spezifikation, Implementierung und Qualitätssicherung. 
+- **Task Decomposition:** Zerlege Ziele in Aufgaben mit klaren Abhängigkeiten und Akzeptanzkriterien. 
+- **Human in the Loop:** Freigaben sind an die konkrete Aktion und Parameter gebunden. 
+- **Checkpoints:** Persistenter Zustand ermöglicht Wiederanlauf nach Prozessabbruch. 
+- **Gedächtnis:** Konversationshistorie, persistente Fakten und episodische Ausführungsprotokolle haben unterschiedliche Lebenszyklen. 
+- **Embeddings:** Ein Embedding-Modell bildet Texte in Vektoren ab. 
+- **Chunking:** Dokumentabschnitte sollen zusammenhängende Information enthalten. 
+- **Vektordatenbanken:** Vektorindizes unterstützen Ähnlichkeitssuche; Metadatenfilter schränken den Suchraum ein. 
+- **Hybrid Search und Reranking:** Lexikalische Suche hilft bei exakten Begriffen, Vektorsuche bei semantischer Nähe. 
+- **Agentic RAG:** Ein Agent kann Suchfragen umformulieren, mehrere Quellen abfragen und bei fehlender Evidenz abbrechen. 
+- **Spec-Driven Development:** Eine Spezifikation definiert beobachtbares Verhalten vor der Implementierung. 
+- **Architekturplanung:** Grenzen, Abhängigkeiten und Qualitätsattribute gehören in explizite Entscheidungen. 
+- **Clean Code:** Verständliche Namen, kleine Verantwortlichkeiten und explizite Abhängigkeiten erleichtern Tests. 
+- **Git-Workflows:** Ein Agent arbeitet idealerweise auf einem isolierten Branch. 
+- **Tests:** Tests sollen Verhalten prüfen und unabhängig von der Implementierung formuliert sein. 
+- **Review und Refactoring:** Review priorisiert Defekte, Sicherheitsrisiken und Vertragsverletzungen. 
+- **Sandbox:** Eine Sandbox begrenzt Dateisystem, Netzwerk und Prozesse unabhängig vom Modell. 
+- **Berechtigungen:** Least Privilege bedeutet minimale Rechte für Aufgabe und Identität. 
+- **Secrets:** API-Schlüssel gehören nicht in Prompts, Logs oder Git. 
+- **Supply Chain:** Skills, Plugins, Modelle und Pakete können fremden Code oder manipulierte Daten enthalten. 
+- **Datenschutz und Lizenzen:** Datenminimierung, Aufbewahrung, Übertragungswege und Lizenzbedingungen sind getrennt zu prüfen. 
+- **Autonome Agenten:** Lange Laufzeiten vergrößern die Wirkung fehlerhafter Entscheidungen. 
+- **Tokenoptimierung:** Begrenze Toolausgaben, dedupliziere Kontext und verwende relevante Ausschnitte. 
+- **Modell-Routing:** Ein Router wählt ein Modell nach Aufgabe, Fähigkeit, Datenklasse und Budget. 
+- **Hardware:** Prefill verarbeitet Eingabe, Decode erzeugt Tokens sequenziell. 
+- **Observability:** Traces verbinden Modellaufrufe, Toolaktionen und Workflowzustände über IDs. 
+- **Evaluation:** Offline-Tests prüfen bekannte Fälle; Online-Metriken zeigen reale Nutzungsprobleme. 
+- **Kosten:** Kosten entstehen durch Eingabe, Ausgabe, Toolaufrufe und Infrastruktur. 
+- **Coding-Agent:** Starte mit einem lesenden Modellclient und einem einzigen typisierten Tool. 
+- **Persönlicher Assistent:** Trenne Chat, Erinnerungsdaten und Aktionen. 
+- **Agent-Orchestrator:** Ein zentraler Executor verwaltet Zustand, Budgets, Taskgraph und Policy. 
+- **Wissensplattform:** Ein Ingestion-Prozess versioniert Dokumente, erzeugt Chunks und Indexdaten. 
+- **Langzeitaufgaben:** Eine dauerhafte Queue und persistente Checkpoints sind robuster als eine einzige Chat-Sitzung. 
+- **Produktivbetrieb:** Staging, Versionspinning, Backups, Restore-Tests, Monitoring und Incident-Prozesse gehören zum Betrieb. 
