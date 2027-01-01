@@ -12,6 +12,14 @@ Der RRF-Test fusioniert zwei Ranglisten. Ändere die Ranglisten und beobachte, w
 
 `python3 Beispiele/checkpoints.py` testet, dass eine Task nach erneuter Initialisierung des Stores weiterhin reserviert ist. Das UPDATE enthält die Zustandsbedingung in derselben SQL-Operation, statt zunächst den Status zu lesen und anschließend ungeschützt zu ändern. Der Test simuliert konkurrierende Eigentümer sequenziell; er ist kein Last- oder Parallelitätstest. Ein produktives System benötigt zusätzliche Lease-IDs, Heartbeats, Fehlerzustände, Audit und eine Wiederaufnahme-Policy. Ein abgelaufener Lease darf nicht automatisch eine bereits ausgeführte externe Aktion wiederholen.
 
+### Absturz nach der Auftragsbestätigung
+
+Starte `python3 Beispiele/wiederanlauf.py -v` (Python 3.9 oder neuer, nur Standardbibliothek). Der erste Worker bestellt ein Video beim simulierten Zieldienst und beendet sich mit Code 23, bevor er die Auftragsnummer im Task-Store speichern kann. Beide SQLite-Dateien bleiben für den zweiten Prozess erhalten. Beim Ablauf des Leases übernimmt er den Auftrag mit derselben Operations-ID. Erwartung: zwei Bestellversuche, **ein** Videoauftrag und dessen ursprüngliche Nummer im abgeschlossenen Task.
+
+Der zweite Test verwendet eine logische Uhr. Bei Tick 9 ist die Übernahme gesperrt, bei Tick 10 ist sie erlaubt. Versuche als Gegenprobe, in `abschliessen` die Bedingung `generation=?` durch `generation>=?` zu ersetzen. Jetzt kann der alte Worker den neuen Lease zum Schreiben nutzen. Der Test muss fehlschlagen. Mache die Änderung danach rückgängig.
+
+Die Generation schützt nur den Task-Store. Der simulierte Dienst erkennt denselben Auftrag an der stabilen Operations-ID und liefert den vorhandenen Beleg zurück. Prüfe bei einem realen Dienst, wie lange und für welche Nutzlast das gilt. Ist die Auftragsnummer bekannt, frage den Status ab. Fehlt sie und gibt es keinen verlässlichen Duplikatschutz, gleiche den Auftrag mit dem Dienst ab oder lasse ihn manuell klären, bevor erneut Kosten entstehen.
+
 ## Agentensteuerung (Kapitel 4 und 9)
 
 Das C#-Beispiel im Ordner AgentLoop nutzt einen Fake, um den Ablauf ohne echten Modellserver nachzuvollziehen. Tausche die erste Entscheidung testweise gegen eine unbekannte Aktion aus. Erwartung: Denied, keine Toolausführung. Erweitere den Controller anschließend um ein dediziertes Budgetobjekt und eine Audit-Schnittstelle. Ein Test sollte nicht auf Textähnlichkeit prüfen, sondern auf Status, Aufrufanzahl und Seiteneffekte. Das Beispiel ist nicht als Produktionssandbox gedacht.
